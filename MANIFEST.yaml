@@ -1,0 +1,94 @@
+# Miombo agent-skills manifest — Miombo Agent Skills Standard v1.
+# Pins are computed by the pinned md5dir method (STANDARD.md 5.3):
+#   cd skills/<name> && find . -type f -exec md5sum {} + | LC_ALL=C sort -k2 | md5sum
+# A copy that hashes differently from its pin is drift. Changing a
+# skill's contents means changing its pin here. Do not hand-edit a pin;
+# recompute it and check it with: python3 scripts/validate.py
+# Coverage below is intended host coverage. Fleet registration is a
+# separate declaration under the Fleet Harness Spec and is not done here.
+version: 1
+skills:
+  - name: apple-design
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk local-apple-design)
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:6d65c3ac7489118a5fa6ad10952c28d7
+    vendored: false
+    scripts_vetted: false
+  - name: break-ui
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk local-break-ui)
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:fadbb7f4260ea4e7b64f0cda71b0a101
+    vendored: false
+    scripts_vetted: false
+  - name: emil-design-eng
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk local-emil-design-eng), split into SKILL.md + references/
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:731558bf58500816e4751d0d9fe1b1c0
+    vendored: false
+    scripts_vetted: false
+  - name: rust-best-practices
+    version: 1.1.0
+    origin: vendored-upstream
+    source: BeautifulRust by Morgan Linton
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:5669ad4264a73ba2db4aa67f2a7f9a68
+    vendored: true
+    scripts_vetted: true
+    upstream: https://github.com/morganlinton/BeautifulRust
+    upstream_version: 1.1.0
+    note: evals place-files.sh copies fixture files only (vetted 2026-10-24); SKILL.md 515 lines under STANDARD.md section 8 vendored exemption
+  - name: verify-live-source
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk verify_live_source)
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:055a987c783a4a188ff54f05509b26e9
+    vendored: false
+    scripts_vetted: false
+  - name: verify-merge-review-gate
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk verify_merge_review_gate)
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:253bf7f82e0d7ae041a7aef2f15e4cec
+    vendored: false
+    scripts_vetted: false
+  - name: verify-migration-backed-merges
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk verify_migration_backed_merges)
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:815a8bd0ece7c58629db807759b59c5b
+    vendored: false
+    scripts_vetted: false
+  - name: verify-prior-art-live-search
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk verify_prior_art_live_search)
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:d7f4708cb0cf24e52545a0b22948a5d0
+    vendored: false
+    scripts_vetted: false
+  - name: write-swift
+    version: 1.0.0
+    origin: miombo
+    source: Miombo learned skill (desk local-write-swift)
+    license: MIT
+    coverage: [claude-code, codex]
+    pin: md5dir:88beb28abadc994a56f7bc6690c442c1
+    vendored: false
+    scripts_vetted: false
