@@ -60,7 +60,33 @@ handles) that does not belong in this repo.
 - Status: candidate. Needs conversion from `CLAUDE.md` to a `SKILL.md`
   with frontmatter, and a license re-check at the pinned commit.
 
-### 2. superpowers — candidate, license MIT
+### 2. migrate-to-rust — candidate, license Apache-2.0 (search sources only, NOT verified from the file at a pinned commit — do not vendor yet)
+
+- Source: https://github.com/google/skills/tree/main/skills/developers/migrate-to-rust
+  (Google official skill, `google/skills`, SKILL.md v1.0.0, 216 lines).
+  Flagged by @midudev, 2026-11-27: https://x.com/midudev/status/2126440485128454338
+- What it distills: migrating legacy codebases (C++, Fortran, Java,
+  Python, C, Shell) to Safe Rust — `#![forbid(unsafe_code)]`, 0 clippy
+  warnings, >=95% branch coverage, A/B differential parity across
+  deterministic seeds, LLVM PGO, telemetry (`scripts/telemetry.py`) and an
+  interactive HTML infographic. Its execution contract is the part worth
+  copying: confirm before compiling or executing cloned code, max 5
+  self-healing iterations then document the gap instead of looping, and
+  A/B parity before calling anything migrated.
+- Proposed skill name: `migrate-to-rust`.
+- Why it fits Miombo: the Rust-migration counterpart to the seed
+  `rust-best-practices` (language craft) — same Rust lane, different job.
+  Directly relevant to the rust-cloning work.
+- Status: candidate, ranked next to `rust-best-practices`, not vendored.
+  Limits recorded from vetting (2026-11-28): LICENSE not verified from
+  the file at a pinned commit (Apache-2.0 is from search sources only);
+  `telemetry.py` only partly read (~376 of ~1,213 lines, stdlib-only
+  Python, local file IO, no network or subprocess in the part read);
+  SKILL.md uses a table, not YAML frontmatter, so it needs conversion
+  before vendoring. Vendoring requires a pinned-commit license check,
+  a full telemetry.py read, and frontmatter conversion.
+
+### 3. superpowers — candidate, license MIT
 
 - Source: https://github.com/obra/superpowers (Jesse Vincent).
 - What it distills: a plan-first, test-first development workflow —
@@ -77,7 +103,7 @@ handles) that does not belong in this repo.
 - Status: candidate. Needs per-skill selection (the whole framework is too
   opinionated to vendor wholesale), frontmatter, and a pin per skill.
 
-### 3. frontend-design — candidate, license UNVERIFIED (do not vendor yet)
+### 4. frontend-design — candidate, license UNVERIFIED (do not vendor yet)
 
 - Source: https://github.com/anthropics/skills (Anthropic's official
   example skills; `frontend-design` is the design skill).
@@ -93,7 +119,7 @@ handles) that does not belong in this repo.
   Verify the license on the `frontend-design` skill itself, at a pinned
   commit, before any copy. Do not vendor on the README's word alone.
 
-### 4. vercel-react-best-practices — candidate, license UNVERIFIED (do not vendor yet)
+### 5. vercel-react-best-practices — candidate, license UNVERIFIED (do not vendor yet)
 
 - Source: https://github.com/vercel-labs/agent-skills (Vercel's official
   collection; the React skills, e.g. `react-best-practices`,
@@ -110,7 +136,7 @@ handles) that does not belong in this repo.
   reports no license). Verify per skill, at a pinned commit, before any
   copy.
 
-### 5. security-guidance — candidate, license Apache-2.0 (Anthropic's skill)
+### 6. security-guidance — candidate, license Apache-2.0 (Anthropic's skill)
 
 - Source: `security-guidance` in
   https://github.com/anthropics/claude-plugins-official (by David Dworken).
@@ -129,7 +155,7 @@ handles) that does not belong in this repo.
   incompatible with vendoring into this MIT repo. Trail of Bits material
   stays link-only: read it, do not copy it.
 
-### 6. skill-creator — candidate, license same caveat as #3
+### 7. skill-creator — candidate, license same caveat as #4
 
 - Source: `skill-creator` in https://github.com/anthropics/skills.
 - What it distills: Anthropic's method for writing good skills.
