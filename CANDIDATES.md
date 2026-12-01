@@ -60,7 +60,7 @@ handles) that does not belong in this repo.
 - Status: candidate. Needs conversion from `CLAUDE.md` to a `SKILL.md`
   with frontmatter, and a license re-check at the pinned commit.
 
-### 2. migrate-to-rust — candidate, license Apache-2.0 (search sources only, NOT verified from the file at a pinned commit — do not vendor yet)
+### 2. migrate-to-rust — DECLINED 2026-11-30, not vendored, not adopted
 
 - Source: https://github.com/google/skills/tree/main/skills/developers/migrate-to-rust
   (Google official skill, `google/skills`, SKILL.md v1.0.0, 216 lines).
@@ -77,14 +77,25 @@ handles) that does not belong in this repo.
 - Why it fits Miombo: the Rust-migration counterpart to the seed
   `rust-best-practices` (language craft) — same Rust lane, different job.
   Directly relevant to the rust-cloning work.
-- Status: candidate, ranked next to `rust-best-practices`, not vendored.
-  Limits recorded from vetting (2026-11-28): LICENSE not verified from
-  the file at a pinned commit (Apache-2.0 is from search sources only);
-  `telemetry.py` only partly read (~376 of ~1,213 lines, stdlib-only
-  Python, local file IO, no network or subprocess in the part read);
-  SKILL.md uses a table, not YAML frontmatter, so it needs conversion
-  before vendoring. Vendoring requires a pinned-commit license check,
-  a full telemetry.py read, and frontmatter conversion.
+- Status: DECLINED by Derek, 2026-11-30. No vendoring, no adoption for
+  this project. The adoption question is closed.
+  Full static review was completed first (2026-11-29, source only, no
+  code run), at upstream revision
+  99c3005993ae7ce4aef0e59d8f9222b9801f8ec9: LICENSE verified verbatim
+  Apache-2.0; `telemetry.py` fully read, 1,293 lines, stdlib only, no
+  network/subprocess/eval, reads/writes only local telemetry JSON and
+  infographic HTML (rendered HTML loads Google Fonts when opened);
+  SKILL.md does have YAML frontmatter (the earlier "table, not YAML"
+  claim was a GitHub-render misread); the 415-line PGO guide was fully
+  read — it dilutes the Stage 0 confirmation gate at lines 170-172
+  (run the legacy baseline binary with only "After confirming" as the
+  gate) and its metrics are self-reported, not verified by the script.
+  What is kept, privately and not in this repo: the comparison
+  checklist (same input per case, same output per case, same timing
+  conditions) and the private evidence exercise
+  (`migrate-to-rust-evidence-exercise.md`). The exercise's fixture —
+  a candidate claiming 2x while 72,000 of 80,000 output rows disappear
+  — makes output parity a prerequisite for any future speed claim.
 
 ### 3. superpowers — candidate, license MIT
 
